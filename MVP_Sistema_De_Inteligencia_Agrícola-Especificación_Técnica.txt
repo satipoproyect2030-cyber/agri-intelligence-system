@@ -1,0 +1,233 @@
+# MVP – Sistema de Inteligencia Agrícola para Toma de Decisiones
+
+## 1. Objetivo
+
+Construir una plataforma mobile-first que recomiende los 3 cultivos más convenientes para un agricultor, considerando variables básicas como ubicación, clima aproximado, tipo de suelo y acceso a agua.
+
+---
+
+## 2. Alcance del MVP
+
+### Incluye
+
+* Formulario simple para entrada de datos
+* Motor de recomendación basado en reglas + scoring
+* API REST
+* Interfaz web responsive (PWA)
+* Despliegue en cloud con contenedores
+
+### No incluye
+
+* Machine Learning avanzado
+* Predicciones complejas de mercado
+* Integración completa con APIs externas
+* Multi-región avanzada
+
+---
+
+## 3. Flujo del Usuario
+
+1. Usuario accede desde celular
+2. Completa formulario:
+
+   * Ubicación (GPS o manual)
+   * Tipo de suelo
+   * Acceso a agua
+   * Temporada
+3. Backend procesa datos
+4. Sistema devuelve top 3 cultivos con:
+
+   * Score de ganancia
+   * Score de riesgo
+   * Explicación simple
+
+---
+
+## 4. Arquitectura
+
+### Frontend
+
+* Next.js (PWA)
+* Mobile-first
+
+### Backend
+
+* FastAPI
+* Docker
+
+### Infraestructura
+
+* Kubernetes
+* Cloud (AWS)
+
+### Base de datos
+
+* PostgreSQL
+
+---
+
+## 5. API
+
+### Endpoint principal
+
+POST /recommendations
+
+#### Request
+
+```
+{
+  "lat": -12.0,
+  "lon": -77.0,
+  "soil_type": "arenoso",
+  "water_access": true,
+  "season": "verano"
+}
+```
+
+#### Response
+
+```
+[
+  {
+    "crop": "maiz",
+    "profit_score": 0.8,
+    "risk_score": 0.4,
+    "reason": "Clima favorable y disponibilidad de agua"
+  }
+]
+```
+
+---
+
+## 6. Modelo de Datos
+
+### Tabla: crops
+
+* id
+* name
+* optimal_temp_min
+* optimal_temp_max
+* water_required
+* soil_type
+
+### Tabla: zones
+
+* id
+* lat
+* lon
+* avg_temp
+* rainfall
+
+### Tabla: prices
+
+* crop_id
+* avg_price
+* season
+
+---
+
+## 7. Lógica de Recomendación
+
+### Paso 1: Filtro
+
+Eliminar cultivos que:
+
+* No coinciden con clima
+* No coinciden con tipo de suelo
+* Requieren agua y no hay acceso
+
+### Paso 2: Scoring
+
+```
+score =
+  0.4 * clima_match +
+  0.3 * precio +
+  0.2 * riesgo +
+  0.1 * agua
+```
+
+### Paso 3: Ranking
+
+* Ordenar por score
+* Retornar top 3
+
+---
+
+## 8. Infraestructura
+
+### Contenedores
+
+* Backend en Docker
+
+### Orquestación
+
+* Kubernetes
+
+### Servicios Cloud
+
+* Base de datos gestionada
+* Storage para datos
+
+---
+
+## 9. CI/CD
+
+Pipeline:
+
+1. Push a repositorio
+2. Tests y validaciones
+3. Build de imagen Docker
+4. Push a registry
+5. Deploy automático a Kubernetes
+
+---
+
+## 10. Estructura del Backend
+
+```
+app/
+ ├── main.py
+ ├── routes/
+ ├── services/
+ ├── models/
+ ├── db/
+ └── utils/
+```
+
+---
+
+## 11. Datos Iniciales
+
+Ejemplo:
+
+| Cultivo | Temp  | Agua  | Precio |
+| ------- | ----- | ----- | ------ |
+| maiz    | 20-30 | medio | alto   |
+| arroz   | 25-35 | alto  | medio  |
+| frijol  | 18-28 | bajo  | medio  |
+
+---
+
+## 12. KPI del MVP
+
+* Número de recomendaciones generadas
+* Retención de usuarios
+* Uso recurrente
+
+---
+
+## 13. Roadmap
+
+1. Integración con datos climáticos reales
+2. Modelos de predicción
+3. Sistema de saturación de mercado
+4. Mapa interactivo
+
+---
+
+## 14. Notas Finales
+
+* Priorizar simplicidad
+* Validar con usuarios reales
+* Iterar rápidamente
+
